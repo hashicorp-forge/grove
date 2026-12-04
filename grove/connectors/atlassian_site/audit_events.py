@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 
 from grove.connectors import BaseConnector
 from grove.connectors.atlassian_site.api import Client
-from grove.constants import CHRONOLOGICAL
+from grove.constants import REVERSE_CHRONOLOGICAL
 from grove.exceptions import NotFoundException
 
 DATESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%S.%fZ"
@@ -16,7 +16,8 @@ DATESTAMP_FORMAT = "%Y-%m-%dT%H:%M:%S.%fZ"
 class Connector(BaseConnector):
     CONNECTOR = "atlassian_site_audit_events"
     POINTER_PATH = "created"
-    LOG_ORDER = CHRONOLOGICAL
+    # The audit records API returns the newest records first.
+    LOG_ORDER = REVERSE_CHRONOLOGICAL
 
     @property
     def username(self):
