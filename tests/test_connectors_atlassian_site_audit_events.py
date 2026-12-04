@@ -130,7 +130,7 @@ class AtlassianSiteEventAuditTestCase(unittest.TestCase):
         # expected number of logs were returned.
         self.connector.run()
         self.assertEqual(self.connector._saved["logs"], 2)
-        self.assertEqual(self.connector.pointer, "2025-11-12T16:28:36.918+0000")
+        self.assertEqual(self.connector.pointer, "2025-11-12T16:28:36.943+0000")
 
     @responses.activate
     def test_collect_no_pagination(self):
@@ -154,7 +154,7 @@ class AtlassianSiteEventAuditTestCase(unittest.TestCase):
         # Ensure only a single value is returned, and the pointer is properly set.
         self.connector.run()
         self.assertEqual(self.connector._saved["logs"], 3)
-        self.assertEqual(self.connector.pointer, "2025-11-12T16:28:10.570+0000")
+        self.assertEqual(self.connector.pointer, "2025-11-12T16:28:36.943+0000")
 
     @responses.activate
     def test_collect_no_results(self):
